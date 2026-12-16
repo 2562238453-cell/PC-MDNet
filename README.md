@@ -4,8 +4,7 @@ PC-MDNet combines a multiresolution spatiotemporal encoder, log-power and
 partial-coherence features, branch-drop fusion, and MicroDrift fine-tuning.
 This repository contains the model and main experiment scripts. Baseline and
 ablation scripts are in `PC-MDNet_对比与消融实验_GitHub.zip`. Data, checkpoints,
-preprocessing and cache-generation scripts, plotting scripts, and generated
-figures or tables are not included. Prepare the dataset caches separately.
+plotting scripts, and generated figures or tables are not included.
 
 ## Install
 

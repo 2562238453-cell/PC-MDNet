@@ -28,11 +28,10 @@ writes the source lock before it computes target metrics. Feature extraction
 may process cached target trials earlier with the source-trained encoders; their
 labels and scores are not used for training or model selection.
 
-Preprocessing and cache-generation utilities are not part of this release.
-Provide preprocessed caches separately in the expected layout: `experiment.py`
-loads Choi data from `work/harmonized_33ch/cache/`, while `run_openbmi.py` loads
-OpenBMI data from `experiments/openbmi_33ch/cache/` by default. `run_openbmi.py`
-accepts `--cache-dir` for another location; the Choi driver uses its fixed path.
+`experiment.py` loads Choi data from `work/harmonized_33ch/cache/`, while
+`run_openbmi.py` loads OpenBMI data from `experiments/openbmi_33ch/cache/` by
+default. `run_openbmi.py` accepts `--cache-dir` for another location; the Choi
+driver uses its fixed path.
 
 ## Generated files
 
