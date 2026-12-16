@@ -1,0 +1,36 @@
+# data and derived artefacts
+data/
+# cached data
+cache/
+outputs/
+work/
+experiments/openbmi_33ch/cache/
+*.pt
+*.npz
+*.npy
+*.h5
+*.mat
+*.edf
+*.cnt
+*.7z
+*.tar.gz
+*.zip
+.mne_runtime/
+
+# generated figures
+figures/**/*.png
+figures/**/*.svg
+!figures/README.md
+
+# python
+__pycache__/
+.ruff_cache/
+*.py[cod]
+.venv/
+.ipynb_checkpoints/
+
+# os / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
