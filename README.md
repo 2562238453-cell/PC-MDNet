@@ -4,7 +4,8 @@ PC-MDNet combines a multiresolution spatiotemporal encoder, log-power and
 partial-coherence features, branch-drop fusion, and MicroDrift fine-tuning.
 This repository contains the model and main experiment scripts. Baseline and
 ablation scripts are in `PC-MDNet_对比与消融实验_GitHub.zip`. Data, checkpoints,
-plotting scripts, and generated figures or tables are not included.
+preprocessing and cache-generation scripts, plotting scripts, and generated
+figures or tables are not included. Prepare the dataset caches separately.
 
 ## Install
 
@@ -17,10 +18,10 @@ python -m pip install -r requirements.txt
 
 ## Choi
 
-Download the public Choi dataset archive, then build the cache:
+Provide the preprocessed Choi cache under
+`work/harmonized_33ch/cache/A/`, then run the experiments:
 
 ```bash
-python experiments/build_cache.py --dataset A --choi-archive /path/to/mrk-and-cnt_datasets.tar.gz
 python experiments/experiment.py --datasets A --stage train
 python experiments/train_final_model.py --dataset choi --stage all
 ```
@@ -31,15 +32,17 @@ The final stage writes the selected model, predictions, and metrics under
 
 ## OpenBMI
 
-Download the OpenBMI BIDS/EDF archive and build the raw cache plus
-partial-coherence features:
+Provide the preprocessed OpenBMI cache under
+`experiments/openbmi_33ch/cache/`, then run the experiments:
 
 ```bash
-python src/openbmi_cache.py --bids-zip /path/to/openbmi-bids.zip --cache-dir experiments/openbmi_33ch/cache
-python src/features.py --cache-dir experiments/openbmi_33ch/cache
 python experiments/run_openbmi.py --stage train
 python experiments/train_final_model.py --dataset openbmi --stage all
 ```
+
+`run_openbmi.py` accepts `--cache-dir` for an alternate cache location. The
+Choi driver uses the path shown above; `train_final_model.py` also accepts
+`--cache-dir` for its final fusion stage.
 
 This uses two complementary identity folds, three seeds, and both session
 directions. Source features are written under `outputs/openbmi/`; final

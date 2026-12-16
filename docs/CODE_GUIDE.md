@@ -11,8 +11,7 @@ this repository.
   fusion head.
 - `src/spectral.py`: log-power feature encoder.
 - `src/pipeline.py`: shared 5536-to-256-to-128 fusion classifier.
-- `src/features.py` and `src/partial_coherence.py`: partial-coherence feature
-  construction.
+- `src/partial_coherence.py`: differentiable partial-coherence transform.
 - `experiments/experiment.py`: Choi source split, encoder training, and feature
   preparation.
 - `experiments/run_openbmi.py`: OpenBMI identity-fold experiment for the paper's
@@ -29,12 +28,11 @@ writes the source lock before it computes target metrics. Feature extraction
 may process cached target trials earlier with the source-trained encoders; their
 labels and scores are not used for training or model selection.
 
-OpenBMI and Choi use different electrode montages and split protocols. OpenBMI
-uses F3/F4/PO9/PO10 for the four Choi electrodes absent from its montage. Its
-cache builder records those substitutions, the two 50-trial task blocks in event
-order, and the resample-filter-epoch order in `preprocessing_audit.json`.
-Choi normalization is selected using source-session validation. OpenBMI uses
-the archived per-trial, per-channel z-score preprocessing.
+Preprocessing and cache-generation utilities are not part of this release.
+Provide preprocessed caches separately in the expected layout: `experiment.py`
+loads Choi data from `work/harmonized_33ch/cache/`, while `run_openbmi.py` loads
+OpenBMI data from `experiments/openbmi_33ch/cache/` by default. `run_openbmi.py`
+accepts `--cache-dir` for another location; the Choi driver uses its fixed path.
 
 ## Generated files
 
